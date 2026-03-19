@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-inter: "Inter", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F7F5F0;
+  color: #1C1C1A;
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F5F0;
+}
+::-webkit-scrollbar-thumb {
+  background: #B8926A;
+  border-radius: 3px;
+}
+
+/* Selection */
+::selection {
+  background: #B8926A;
+  color: #F7F5F0;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-corto-black text-cream px-8 py-3.5 text-sm font-medium tracking-widest uppercase transition-all duration-300 hover:bg-corto-caramel hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border border-corto-black text-corto-black px-8 py-3.5 text-sm font-medium tracking-widest uppercase transition-all duration-300 hover:bg-corto-black hover:text-cream hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .btn-caramel {
+    @apply inline-flex items-center justify-center gap-2 bg-corto-caramel text-white px-8 py-3.5 text-sm font-medium tracking-widest uppercase transition-all duration-300 hover:bg-corto-caramel-dark hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .section-label {
+    @apply text-xs tracking-[0.3em] uppercase text-corto-caramel font-medium;
+  }
+
+  .section-title {
+    @apply font-serif text-3xl md:text-4xl lg:text-5xl text-corto-black leading-tight;
+  }
+
+  .divider {
+    @apply w-12 h-[1px] bg-corto-caramel;
+  }
+}
