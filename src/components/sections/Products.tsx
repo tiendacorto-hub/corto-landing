@@ -9,40 +9,65 @@ interface Product {
   name: string;
   description: string;
   price: number;
-  colors: string[];
+  handle: string;
   tag?: string;
+  stock?: string;
   image: string;
 }
 
 const products: Product[] = [
   {
     id: 1,
-    name: "Camisa Oxford Clásica",
-    description: "Tejido Oxford 100% algodón. Corte recto ligeramente entallado.",
+    name: "Camisa Oxford Blanca",
+    description: "100% algodón Oxford de alta densidad. Elegante, durable y cómoda para cualquier ocasión.",
     price: 45,
-    colors: ["#F0EDE8", "#1C3A5F", "#8B6914"],
+    handle: "camisa-oxford-blanca",
     tag: "Más vendida",
-    image:
-      "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800&q=80",
+    stock: "Solo quedan 4",
+    image: "https://cdn.shopify.com/s/files/1/0953/5389/7303/files/blanca_sentado.png?v=1772635411",
   },
   {
     id: 2,
-    name: "Camisa Lino Mediterráneo",
-    description: "Lino ligero de verano. Perfecta para cualquier ocasión.",
+    name: "Camisa Oxford Azul",
+    description: "Tejido Oxford premium con costuras reforzadas. Ligera y cómoda, para el día a día.",
     price: 45,
-    colors: ["#E8E0D0", "#4A7C59", "#1C1C1A"],
-    tag: "Nueva",
-    image:
-      "https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=800&q=80",
+    handle: "camisa-oxford-azul",
+    stock: "Solo quedan 6",
+    image: "https://cdn.shopify.com/s/files/1/0953/5389/7303/files/azul_sentado_f0c53058-97bd-4936-94d0-fdd8a678c134.png?v=1772635295",
   },
   {
     id: 3,
-    name: "Camisa Franela Suave",
-    description: "Franela cepillada de doble cara. Para los días que piden comodidad.",
+    name: "Camisa Verde Lino-Algodón",
+    description: "Mezcla 50% lino, 50% algodón. Corte recto con tejido transpirable, perfecta para el calor.",
     price: 45,
-    colors: ["#8B4040", "#1C3A5F", "#4A4A4A"],
-    image:
-      "https://images.unsplash.com/photo-1603252109303-2751441dd157?w=800&q=80",
+    handle: "camisa-verde-lino-algodon",
+    tag: "Nueva",
+    image: "https://cdn.shopify.com/s/files/1/0953/5389/7303/files/verde_lino_mitad.png?v=1772711402",
+  },
+  {
+    id: 4,
+    name: "Camisa Azul Lino-Algodón",
+    description: "Algodón premium de alta densidad con estilo casual-chic. Para ir a todas partes.",
+    price: 45,
+    handle: "camisa-azul-lino-algodon",
+    image: "https://cdn.shopify.com/s/files/1/0953/5389/7303/files/azul_lino_de_pie.png?v=1772713730",
+  },
+  {
+    id: 5,
+    name: "Camisa de Rayas Azul",
+    description: "Oxford de rayas clásico en 100% algodón. Un fondo de armario que nunca falla.",
+    price: 45,
+    handle: "camisa-de-rayas-azul",
+    stock: "Solo quedan 3",
+    image: "https://cdn.shopify.com/s/files/1/0953/5389/7303/files/rayas_azul.png?v=1772705872",
+  },
+  {
+    id: 6,
+    name: "Camisa de Rayas Rosa",
+    description: "Oxford de rayas con cuello button-down. El equilibrio entre clásico y relajado.",
+    price: 45,
+    handle: "camisa-de-rayas-rosa",
+    image: "https://cdn.shopify.com/s/files/1/0953/5389/7303/files/rayas_rosa_color_completo.png?v=1772705377",
   },
 ];
 
@@ -52,17 +77,22 @@ interface ProductCardProps {
 
 function ProductCard({ product }: ProductCardProps) {
   const [added, setAdded] = useState(false);
-  const [selectedColor, setSelectedColor] = useState(0);
 
   const handleAddToCart = () => {
     setAdded(true);
-    setTimeout(() => setAdded(false), 2000);
+    setTimeout(() => {
+      window.open(`https://cortoshop.com/products/${product.handle}`, "_blank");
+      setAdded(false);
+    }, 600);
   };
 
   return (
     <article className="group bg-cream border border-corto-border hover:border-corto-caramel/40 transition-all duration-300">
       {/* Image */}
-      <div className="relative overflow-hidden aspect-[3/4] bg-cream-dark">
+      <a
+        href={`/productos/${product.handle}`}
+        className="block relative overflow-hidden aspect-[3/4] bg-cream-dark"
+      >
         <Image
           src={product.image}
           alt={product.name}
@@ -78,7 +108,7 @@ function ProductCard({ product }: ProductCardProps) {
         {/* Quick add on hover */}
         <div className="absolute inset-x-4 bottom-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
           <button
-            onClick={handleAddToCart}
+            onClick={(e) => { e.preventDefault(); handleAddToCart(); }}
             className={`w-full py-3 text-xs font-medium tracking-[0.15em] uppercase flex items-center justify-center gap-2 transition-all duration-300 ${
               added
                 ? "bg-green-700 text-white"
@@ -86,7 +116,7 @@ function ProductCard({ product }: ProductCardProps) {
             }`}
           >
             {added ? (
-              "✓ Añadido al carrito"
+              "✓ Redirigiendo..."
             ) : (
               <>
                 <ShoppingBag size={14} />
@@ -95,7 +125,7 @@ function ProductCard({ product }: ProductCardProps) {
             )}
           </button>
         </div>
-      </div>
+      </a>
 
       {/* Info */}
       <div className="p-5 md:p-6">
@@ -105,24 +135,10 @@ function ProductCard({ product }: ProductCardProps) {
             {product.price}€
           </span>
         </div>
-        <p className="text-corto-gray text-sm mb-4 leading-relaxed">{product.description}</p>
-
-        {/* Color swatches */}
-        <div className="flex items-center gap-2 mb-5">
-          {product.colors.map((color, i) => (
-            <button
-              key={i}
-              onClick={() => setSelectedColor(i)}
-              aria-label={`Color ${i + 1}`}
-              className={`w-5 h-5 rounded-full transition-all duration-200 ${
-                selectedColor === i
-                  ? "ring-2 ring-offset-2 ring-corto-caramel scale-110"
-                  : "hover:scale-110"
-              }`}
-              style={{ backgroundColor: color }}
-            />
-          ))}
-        </div>
+        <p className="text-corto-gray text-sm mb-3 leading-relaxed">{product.description}</p>
+        {product.stock && (
+          <p className="text-xs text-amber-600 font-medium mb-4">⚡ {product.stock}</p>
+        )}
 
         {/* Mobile CTA */}
         <button
@@ -134,7 +150,7 @@ function ProductCard({ product }: ProductCardProps) {
           }`}
         >
           {added ? (
-            "✓ Añadido"
+            "✓ Redirigiendo..."
           ) : (
             <>
               <ShoppingBag size={14} />
@@ -162,7 +178,7 @@ export default function Products() {
             </h2>
           </div>
           <a
-            href="#"
+            href="/coleccion"
             className="text-sm text-corto-gray hover:text-corto-black transition-colors flex items-center gap-2 group self-start md:self-end"
           >
             Ver todas las camisas
@@ -170,19 +186,28 @@ export default function Products() {
           </a>
         </div>
 
-        {/* Products grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        {/* Products grid — desktop */}
+        <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {products.map((product) => (
             <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+
+        {/* Products carousel — mobile */}
+        <div className="sm:hidden flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-6 px-6 pb-4 scrollbar-hide">
+          {products.map((product) => (
+            <div key={product.id} className="flex-shrink-0 w-[82vw] snap-start">
+              <ProductCard product={product} />
+            </div>
           ))}
         </div>
 
         {/* Bottom CTA */}
         <div className="mt-12 md:mt-16 text-center">
           <p className="text-corto-gray text-sm mb-6">
-            Todas las camisas a <strong className="text-corto-black">45€</strong>. Envío gratis en pedidos superiores a 80€.
+            Todas las camisas a <strong className="text-corto-black">45€</strong>. Envío gratis.
           </p>
-          <a href="#" className="btn-outline">
+          <a href="/coleccion" className="btn-outline">
             Ver colección completa
           </a>
         </div>

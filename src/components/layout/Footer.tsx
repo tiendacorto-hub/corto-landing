@@ -75,19 +75,30 @@ export default function Footer() {
           ))}
         </div>
 
+        {/* Payment methods */}
+        <div className="mt-10 pt-8 border-t border-white/10">
+          <p className="text-xs text-corto-gray-light tracking-widest uppercase mb-4 text-center md:text-left">
+            Pago 100% seguro
+          </p>
+          <div className="flex flex-wrap items-center gap-2 justify-center md:justify-start mb-8">
+            {["VISA", "Mastercard", "PayPal", "Apple Pay", "Google Pay", "Revolut"].map((method) => (
+              <span
+                key={method}
+                className="bg-white/10 text-cream/60 text-[10px] font-medium tracking-wide px-3 py-1.5 rounded border border-white/10"
+              >
+                {method}
+              </span>
+            ))}
+          </div>
+        </div>
+
         {/* Bottom bar */}
-        <div className="mt-14 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-corto-gray-light">
+        <div className="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-corto-gray-light">
           <p>© {new Date().getFullYear()} CORTO. Todos los derechos reservados.</p>
           <div className="flex items-center gap-6">
-            <a href="#" className="hover:text-cream transition-colors">
-              Política de privacidad
-            </a>
-            <a href="#" className="hover:text-cream transition-colors">
-              Aviso legal
-            </a>
-            <a href="#" className="hover:text-cream transition-colors">
-              Cookies
-            </a>
+            <a href="#" className="hover:text-cream transition-colors">Política de privacidad</a>
+            <a href="#" className="hover:text-cream transition-colors">Aviso legal</a>
+            <a href="#" className="hover:text-cream transition-colors">Cookies</a>
           </div>
           <p className="flex items-center gap-1.5">
             <span className="inline-block w-2 h-2 rounded-full bg-corto-caramel"></span>

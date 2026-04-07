@@ -1,18 +1,32 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { Menu, X, ShoppingBag } from "lucide-react";
+import AnnouncementBar from "@/components/ui/AnnouncementBar";
 
-const navLinks = [
-  { label: "Camisas", href: "#productos" },
-  { label: "Nuestra historia", href: "#historia" },
-  { label: "Made in Spain", href: "#valores" },
-  { label: "Contacto", href: "#newsletter" },
+const homeLinks = [
+  { label: "Camisas",          href: "#productos" },
+  { label: "Nuestra historia", href: "/nosotros" },
+  { label: "Made in Spain",    href: "/made-in-spain" },
+  { label: "Contacto",         href: "/contacto" },
+];
+
+const innerLinks = [
+  { label: "Camisas",          href: "/coleccion" },
+  { label: "Nuestra historia", href: "/nosotros" },
+  { label: "Made in Spain",    href: "/made-in-spain" },
+  { label: "Contacto",         href: "/contacto" },
 ];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+
+  const isHome = pathname === "/";
+  const navLinks = isHome ? homeLinks : innerLinks;
+  const shopLink = isHome ? "#productos" : "/coleccion";
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
@@ -23,15 +37,16 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
+        scrolled || !isHome
           ? "bg-cream/95 backdrop-blur-sm border-b border-corto-border shadow-sm"
           : "bg-transparent"
       }`}
     >
+      <AnnouncementBar />
       <nav className="max-w-7xl mx-auto px-6 lg:px-12 h-16 md:h-20 flex items-center justify-between">
         {/* Logo */}
         <a
-          href="#"
+          href="/"
           className="font-serif text-2xl md:text-3xl font-bold tracking-[0.15em] text-corto-black hover:text-corto-caramel transition-colors"
           aria-label="CORTO - Inicio"
         >
@@ -54,16 +69,16 @@ export default function Navbar() {
 
         {/* Desktop CTA */}
         <div className="hidden md:flex items-center gap-4">
-          <button
+          <a
+            href="https://cortoshop.com/cart"
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label="Carrito de compra"
-            className="p-2 text-corto-gray hover:text-corto-black transition-colors relative"
+            className="p-2 text-corto-gray hover:text-corto-black transition-colors"
           >
             <ShoppingBag size={20} />
-            <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-corto-caramel text-white text-[9px] font-bold rounded-full flex items-center justify-center">
-              0
-            </span>
-          </button>
-          <a href="#productos" className="btn-primary text-xs py-2.5 px-6">
+          </a>
+          <a href={shopLink} className="btn-primary text-xs py-2.5 px-6">
             Comprar ahora
           </a>
         </div>
@@ -97,7 +112,7 @@ export default function Navbar() {
           ))}
           <div className="pt-2 border-t border-corto-border">
             <a
-              href="#productos"
+              href={shopLink}
               className="btn-primary w-full justify-center text-xs py-3"
               onClick={() => setIsOpen(false)}
             >
